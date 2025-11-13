@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sales Dashboard</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+<div class="header">
+    <h2>College Sales Dashboard</h2>
+    <input type="text" placeholder="Search Dashboard" class="search" />
+</div>
+
+<div class="dashboard">
+
+    <div class="card">
+        <div class="card-header">
+            <h3>Meetings Record</h3>
+            <button class="add-btn" onclick="openModal('meetings')">+ Add</button>
+        </div>
+        <canvas id="meetingsChart"></canvas>
+    </div>
+
+    <div class="card">
+        <div class="card-header">
+            <h3>Amount Proposed Chart</h3>
+            <button class="add-btn" onclick="openModal('amount')">+ Add</button>
+        </div>
+        <canvas id="amountChart"></canvas>
+    </div>
+
+    <div class="card">
+        <div class="card-header">
+            <h3>Deals Created</h3>
+            <button class="add-btn" onclick="openModal('deals')">+ Add</button>
+        </div>
+        <canvas id="dealsChart"></canvas>
+    </div>
+
+    <div class="card">
+        <div class="card-header">
+            <h3>Meeting Type</h3>
+            <button class="add-btn" onclick="openModal('meetingType')">+ Add</button>
+        </div>
+        <canvas id="meetingTypeChart"></canvas>
+    </div>
+
+    <div class="card">
+        <div class="card-header">
+            <h3>Meeting Stages</h3>
+            <button class="add-btn" onclick="openModal('meetingStages')">+ Add</button>
+        </div>
+        <canvas id="meetingStagesChart"></canvas>
+    </div>
+
+    <div class="card">
+        <div class="card-header">
+            <h3>Meeting Approval Status</h3>
+            <button class="add-btn" onclick="openModal('approvalStatus')">+ Add</button>
+        </div>
+        <canvas id="meetingApprovalChart"></canvas>
+    </div>
+
+</div>
+
+<!-- Modal for Meetings Record -->
+<div id="meetingsModal" class="modal">
+    <div class="modal-content">
+        <span class="close" onclick="closeModal('meetings')">&times;</span>
+        <h2>Add Meeting Record</h2>
+        <input type="text" id="meetingsLabel" placeholder="Day (e.g., Monday)" />
+        <input type="number" id="meetingsValue" placeholder="Number of meetings" />
+        <button onclick="addMeetingsData()">Add Data</button>
+    </div>
+</div>
+
+<!-- Modal for Amount Proposed -->
+<div id="amountModal" class="modal">
+    <div class="modal-content">
+        <span class="close" onclick="closeModal('amount')">&times;</span>
+        <h2>Add Amount Proposed</h2>
+        <input type="text" id="amountLabel" placeholder="Campaign name" />
+        <input type="number" id="amountValue" placeholder="Amount" />
+        <button onclick="addAmountData()">Add Data</button>
+    </div>
+</div>
+
+<!-- Modal for Deals Created -->
+<div id="dealsModal" class="modal">
+    <div class="modal-content">
+        <span class="close" onclick="closeModal('deals')">&times;</span>
+        <h2>Add Deal</h2>
+        <input type="number" id="dealsValue" placeholder="Number of deals" />
+        <button onclick="addDealsData()">Add Data</button>
+    </div>
+</div>
+
+<!-- Modal for Meeting Type -->
+<div id="meetingTypeModal" class="modal">
+    <div class="modal-content">
+        <span class="close" onclick="closeModal('meetingType')">&times;</span>
+        <h2>Add Meeting Type</h2>
+        <select id="meetingTypeSelect">
+            <option value="physical">Physical</option>
+            <option value="virtual">Virtual</option>
+            <option value="telephonic">Telephonic</option>
+        </select>
+        <input type="number" id="meetingTypeValue" placeholder="Count" />
+        <button onclick="addMeetingTypeData()">Add Data</button>
+    </div>
+</div>
+
+<!-- Modal for Meeting Stages -->
+<div id="meetingStagesModal" class="modal">
+    <div class="modal-content">
+        <span class="close" onclick="closeModal('meetingStages')">&times;</span>
+        <h2>Add Meeting Stage</h2>
+        <input type="text" id="stagesLabel" placeholder="Stage name" />
+        <input type="number" id="stagesValue" placeholder="Number of meetings" />
+        <button onclick="addMeetingStagesData()">Add Data</button>
+    </div>
+</div>
+
+<!-- Modal for Approval Status -->
+<div id="approvalStatusModal" class="modal">
+    <div class="modal-content">
+        <span class="close" onclick="closeModal('approvalStatus')">&times;</span>
+        <h2>Add Approval Status</h2>
+        <select id="approvalStatusSelect">
+            <option value="approved">Approved</option>
+            <option value="disapproved">Disapproved</option>
+            <option value="pending">Pending</option>
+        </select>
+        <input type="number" id="approvalStatusValue" placeholder="Count" />
+        <button onclick="addApprovalStatusData()">Add Data</button>
+    </div>
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
